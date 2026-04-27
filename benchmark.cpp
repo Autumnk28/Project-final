@@ -57,6 +57,32 @@ int main() {
         total_time_ms += duration;
     }
     
+    // Memory benchmark - read and write 5*10^9 array elements (4 bytes each)
+    {
+        auto start = std::chrono::high_resolution_clock::now();
+        
+        // Allocate array for memory operations
+        const long long array_size = 5000000000LL;
+        int* mem_array = new int[array_size];
+        
+        // Write 5*10^9 elements
+        for (long long i = 0; i < array_size; i++) {
+            mem_array[i] = i;
+        }
+        
+        // Read 5*10^9 elements
+        int sum = 0;
+        for (long long i = 0; i < array_size; i++) {
+            sum += mem_array[i];
+        }
+        
+        delete[] mem_array;
+        
+        auto end = std::chrono::high_resolution_clock::now();
+        long long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        total_time_ms += duration;
+    }
+    
     std::cout << "Total benchmark time: " << total_time_ms << " ms" << std::endl;
     
     return 0;
