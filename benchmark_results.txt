@@ -1,0 +1,5 @@
+32-bit Integer Benchmark: 10680 ms
+64-bit Floating Point Benchmark: 75125 ms
+Memory Benchmark: 4348 ms
+Hard Drive Benchmark 1 (100B chunks): 19771 ms
+Hard Drive Benchmark 2 (10KB chunks): 5729 ms
