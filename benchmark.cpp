@@ -1,6 +1,7 @@
 #include <iostream>
 #include <chrono>
 #include <cstring>
+#include <cstdio>
 #include <fstream>
 #include <vector>
 
@@ -90,6 +91,38 @@ int main() {
         const char* filename = "benchmark_test.bin";
         const long long total_bytes = 1000000000LL;
         const int chunk_size = 100;
+        char buffer[chunk_size];
+        
+        // Write phase
+        std::ofstream outfile(filename, std::ios::binary);
+        for (long long i = 0; i < total_bytes; i += chunk_size) {
+            outfile.write(buffer, chunk_size);
+        }
+        outfile.close();
+        
+        // Read phase
+        std::ifstream infile(filename, std::ios::binary);
+        long long bytes_read = 0;
+        while (infile.read(buffer, chunk_size) || infile.gcount() > 0) {
+            bytes_read += infile.gcount();
+        }
+        infile.close();
+        
+        // Clean up
+        std::remove(filename);
+        
+        auto end = std::chrono::high_resolution_clock::now();
+        long long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        total_time_ms += duration;
+    }
+    
+    // Hard drive benchmark 2 - read/write 10^9 bytes in 10000-byte chunks
+    {
+        auto start = std::chrono::high_resolution_clock::now();
+        
+        const char* filename = "benchmark_test2.bin";
+        const long long total_bytes = 1000000000LL;
+        const int chunk_size = 10000;
         char buffer[chunk_size];
         
         // Write phase
