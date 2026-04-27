@@ -32,6 +32,31 @@ int main() {
         total_time_ms += duration;
     }
     
+    // Floating point benchmark - same operations with double precision
+    {
+        auto start = std::chrono::high_resolution_clock::now();
+        
+        double result = 0.0;
+        // 10^10 additions with doubles
+        for (long long i = 0; i < 10000000000LL; i++) {
+            result += 5.5 + 3.3;
+        }
+        
+        // 5 * 10^9 multiplications with doubles
+        for (long long i = 0; i < 5000000000LL; i++) {
+            result = result * 7.7;
+        }
+        
+        // 2 * 10^9 divisions with doubles
+        for (long long i = 0; i < 2000000000LL; i++) {
+            result = result / 2.2;
+        }
+        
+        auto end = std::chrono::high_resolution_clock::now();
+        long long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        total_time_ms += duration;
+    }
+    
     std::cout << "Total benchmark time: " << total_time_ms << " ms" << std::endl;
     
     return 0;
