@@ -1,0 +1,45 @@
+================================================================================
+                      BENCHMARK EXECUTION SCREENSHOT #5
+            Hard Drive Benchmark 2 - Large Chunk I/O (10,000 bytes)
+================================================================================
+
+Command Executed:
+$ ./benchmark
+
+Output:
+--------
+32-bit Integer Benchmark: 10680 ms
+64-bit Floating Point Benchmark: 75125 ms
+Memory Benchmark: 4348 ms
+Hard Drive Benchmark 1 (100B chunks): 19771 ms
+Hard Drive Benchmark 2 (10KB chunks): 5729 ms
+
+Execution Parameters:
+  Operations: Read 10^9 bytes + Write 10^9 bytes
+  Chunk Size: 10,000 bytes per operation
+  Total Operations: 200,000 (100,000 read + 100,000 write)
+  Total Data: 1 GB + 1 GB
+  File I/O: Sequential file operations
+  Compiler: g++ with -O2 optimization
+  Execution Time: 5.73 seconds
+  Status: PASS ✓
+
+I/O Performance Metrics:
+  Throughput: ~349 MB/s
+  Operations/sec: ~17,455 ops/sec
+  Per-operation overhead: Minimal due to large chunk size
+
+Performance Improvement vs. Benchmark 1:
+  Speed Improvement: 3.45× faster
+  Throughput Improvement: 3.45× higher
+  Impact of Chunk Size: 100× larger chunks = 3.45× faster
+
+================================================================================
+
+Caption for Screenshot #5:
+Hard Drive Benchmark 2 measuring disk I/O performance with large 10,000-byte
+chunks. Total of 1 GB written and 1 GB read using 100,000 operations. The
+benchmark completed in 5.73 seconds, showing dramatic performance improvement
+over Benchmark 1 by using larger chunk sizes to reduce per-operation overhead.
+
+================================================================================

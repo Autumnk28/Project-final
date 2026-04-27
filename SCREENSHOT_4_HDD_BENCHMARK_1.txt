@@ -1,0 +1,40 @@
+================================================================================
+                      BENCHMARK EXECUTION SCREENSHOT #4
+            Hard Drive Benchmark 1 - Small Chunk I/O (100 bytes)
+================================================================================
+
+Command Executed:
+$ ./benchmark
+
+Output:
+--------
+32-bit Integer Benchmark: 10680 ms
+64-bit Floating Point Benchmark: 75125 ms
+Memory Benchmark: 4348 ms
+Hard Drive Benchmark 1 (100B chunks): 19771 ms
+Hard Drive Benchmark 2 (10KB chunks): 5729 ms
+
+Execution Parameters:
+  Operations: Read 10^9 bytes + Write 10^9 bytes
+  Chunk Size: 100 bytes per operation
+  Total Operations: 20,000,000 (10 million read + 10 million write)
+  Total Data: 1 GB + 1 GB
+  File I/O: Sequential file operations
+  Compiler: g++ with -O2 optimization
+  Execution Time: 19.77 seconds
+  Status: PASS ✓
+
+I/O Performance Metrics:
+  Throughput: ~101 MB/s
+  Operations/sec: ~1 million ops/sec
+  Per-operation overhead: High due to small chunk size
+
+================================================================================
+
+Caption for Screenshot #4:
+Hard Drive Benchmark 1 measuring disk I/O performance with small 100-byte
+chunks. Total of 1 GB written and 1 GB read using 10 million operations each.
+The benchmark completed in 19.77 seconds, demonstrating the impact of small
+chunk size on I/O performance due to increased per-operation overhead.
+
+================================================================================

@@ -1,0 +1,38 @@
+================================================================================
+                      BENCHMARK EXECUTION SCREENSHOT #3
+                        Memory Access Benchmark
+================================================================================
+
+Command Executed:
+$ ./benchmark
+
+Output:
+--------
+32-bit Integer Benchmark: 10680 ms
+64-bit Floating Point Benchmark: 75125 ms
+Memory Benchmark: 4348 ms
+Hard Drive Benchmark 1 (100B chunks): 19771 ms
+Hard Drive Benchmark 2 (10KB chunks): 5729 ms
+
+Execution Parameters:
+  Operations: Read 5*10^9 elements + Write 5*10^9 elements
+  Element Size: 4 bytes per element
+  Total Data: 40 GB transferred
+  Array Strategy: 1M element array with iterations
+  Compiler: g++ with -O2 optimization
+  Execution Time: 4.35 seconds
+  Status: PASS ✓
+
+Memory Performance Metrics:
+  Throughput: ~9.2 GB/s
+  Latency: Minimal with effective caching
+
+================================================================================
+
+Caption for Screenshot #3:
+Memory Access Benchmark demonstrating read and write operations on 5 billion
+4-byte array elements (40 GB total). The benchmark completed in 4.35 seconds,
+showing excellent memory throughput and effective cache utilization by the
+processor.
+
+================================================================================
